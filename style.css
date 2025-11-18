@@ -1,0 +1,70 @@
+/* =========================================
+   1. GLOBAL STYLES (Mặc định - Mobile View)
+   ========================================= */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center; /* Căn giữa nội dung */
+}
+
+/* Đảm bảo tính toán kích thước không bị vỡ khi thêm padding */
+* {
+    box-sizing: border-box;
+}
+
+/* Style cho các thẻ div chứa nội dung */
+.content-block {
+    /* Mobile View: Các div xếp chồng lên nhau (block) */
+    display: block; 
+    width: 90%; /* Chiếm phần lớn màn hình mobile */
+    margin: 10px auto; /* Canh giữa */
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+img {
+    max-width: 100%; /* Ảnh không bao giờ to hơn div chứa nó */
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* =========================================
+   2. TABLET VIEW (Yêu cầu: >= 772px)
+   ========================================= */
+@media screen and (min-width: 772px) {
+    .content-block {
+        /* Yêu cầu: "Divs are 45% of viewport width" */
+        width: 45%; 
+        
+        /* Yêu cầu: "Change more than just width... change to the divs" 
+           -> Chuyển sang inline-block để nằm cạnh nhau */
+        display: inline-block; 
+        
+        /* Căn chỉnh lề cho đẹp */
+        vertical-align: top;
+        margin: 1.5%; 
+    }
+
+    img {
+        /* Yêu cầu: "Images are no more 30% of viewport height" */
+        max-height: 30vh; 
+        width: auto; /* Reset lại width để ảnh không bị méo */
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   3. LARGE SCREEN VIEW (Yêu cầu: >= 998px)
+   ========================================= */
+@media screen and (min-width: 998px) {
+    .content-block {
+        /* Yêu cầu: "Divs are 30% of viewport width" */
+        width: 30%; 
+        
+        /* Yêu cầu: "No other changes are needed" -> giữ nguyên display inline-block */
+        margin: 1%;
+    }
+}
